@@ -252,6 +252,41 @@
       }
     });
 
+    let wakeLock = null;
+    let isRequestingWakeLock = false;
+
+    const requestWakeLock = async () => {
+      if (!('wakeLock' in navigator) || wakeLock || isRequestingWakeLock) return;
+      if (document.visibilityState !== 'visible') return;
+
+      isRequestingWakeLock = true;
+      try {
+        const sentinel = await navigator.wakeLock.request('screen');
+        wakeLock = sentinel;
+        sentinel.addEventListener('release', () => {
+          if (wakeLock === sentinel) {
+            wakeLock = null;
+          }
+        });
+      } catch {
+        // Wake Lock may be unavailable (e.g. Low Power Mode, non-HTTPS context, or browser policy)
+      } finally {
+        isRequestingWakeLock = false;
+      }
+    };
+
+    requestWakeLock();
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        requestWakeLock();
+      }
+    });
+
+    // Retry on first user interaction in case the browser requires a user gesture
+    document.addEventListener('pointerdown', requestWakeLock, { once: true });
+    document.addEventListener('keydown', requestWakeLock, { once: true });
+
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const text = input.value.trim();
@@ -260,6 +295,7 @@
       display.textContent = text;
       form.classList.add('hidden');
       display.style.display = 'flex';
+      requestWakeLock();
     });
 
     // Disable copy, cut, paste, context menu, and selection events
