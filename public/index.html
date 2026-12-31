@@ -3,8 +3,54 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f9f9f9" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
   <title>Big Text</title>
   <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f9f9f9;
+      --text: #222;
+      --text-muted: #555;
+      --input-bg: #fff;
+      --input-text: #222;
+      --input-border: #ccc;
+      --input-placeholder: #757575;
+      --accent: #007aff;
+      --accent-hover: #005bb5;
+      --secondary-bg: #fff;
+      --secondary-hover: #eef6ff;
+      --modal-backdrop: rgba(0, 0, 0, 0.6);
+      --modal-bg: #fff;
+      --modal-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      --close-color: #666;
+      --close-hover-color: #222;
+      --close-hover-bg: #f0f0f0;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1e1e1e;
+        --text: #f0f0f0;
+        --text-muted: #a8a8a8;
+        --input-bg: #2a2a2a;
+        --input-text: #f0f0f0;
+        --input-border: #444;
+        --input-placeholder: #8e8e8e;
+        --accent: #0a84ff;
+        --accent-hover: #409cff;
+        --secondary-bg: #2a2a2a;
+        --secondary-hover: #333a45;
+        --modal-backdrop: rgba(0, 0, 0, 0.72);
+        --modal-bg: #2a2a2a;
+        --modal-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+        --close-color: #aaa;
+        --close-hover-color: #f0f0f0;
+        --close-hover-bg: #3a3a3a;
+      }
+    }
+
     * {
       margin: 0;
       padding: 0;
@@ -22,7 +68,8 @@
       align-items: center;
       justify-content: center;
       min-height: 100vh;
-      background-color: #f9f9f9;
+      background-color: var(--bg);
+      color: var(--text);
 
       /* Disable text selection */
       -webkit-user-select: none;
@@ -42,7 +89,7 @@
 
     h1 {
       font-size: 2.25rem;
-      color: #222;
+      color: var(--text);
       font-weight: 700;
       text-align: center;
     }
@@ -51,7 +98,9 @@
       width: 100%;
       padding: 1rem;
       font-size: 1.25rem;
-      border: 2px solid #ccc;
+      color: var(--input-text);
+      background-color: var(--input-bg);
+      border: 2px solid var(--input-border);
       border-radius: 8px;
       resize: vertical;
       min-height: 120px;
@@ -60,8 +109,12 @@
       user-select: auto;
     }
 
+    textarea::placeholder {
+      color: var(--input-placeholder);
+    }
+
     textarea:focus {
-      border-color: #007aff;
+      border-color: var(--accent);
     }
 
     button {
@@ -69,7 +122,7 @@
       font-size: 1.1rem;
       font-weight: 600;
       color: #fff;
-      background-color: #007aff;
+      background-color: var(--accent);
       border: none;
       border-radius: 8px;
       cursor: pointer;
@@ -77,7 +130,7 @@
     }
 
     button:hover {
-      background-color: #005bb5;
+      background-color: var(--accent-hover);
     }
 
     .button-row {
@@ -91,19 +144,19 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      color: #007aff;
-      background-color: #fff;
-      border: 2px solid #007aff;
+      color: var(--accent);
+      background-color: var(--secondary-bg);
+      border: 2px solid var(--accent);
     }
 
     .secondary-button:hover {
-      background-color: #eef6ff;
+      background-color: var(--secondary-hover);
     }
 
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background-color: rgba(0, 0, 0, 0.6);
+      background-color: var(--modal-backdrop);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -113,7 +166,7 @@
 
     .modal-content {
       position: relative;
-      background-color: #fff;
+      background-color: var(--modal-bg);
       border-radius: 16px;
       padding: 1.75rem;
       width: 100%;
@@ -122,12 +175,12 @@
       flex-direction: column;
       align-items: center;
       gap: 1rem;
-      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+      box-shadow: var(--modal-shadow);
     }
 
     .modal-content h2 {
       font-size: 1.35rem;
-      color: #222;
+      color: var(--text);
       font-weight: 700;
       text-align: center;
     }
@@ -139,14 +192,14 @@
       padding: 0.25rem 0.6rem;
       font-size: 1.75rem;
       line-height: 1;
-      color: #666;
+      color: var(--close-color);
       background-color: transparent;
       border-radius: 6px;
     }
 
     .modal-close:hover {
-      color: #222;
-      background-color: #f0f0f0;
+      color: var(--close-hover-color);
+      background-color: var(--close-hover-bg);
     }
 
     .qr-image {
@@ -156,11 +209,12 @@
       display: block;
       image-rendering: pixelated;
       border-radius: 8px;
+      background-color: #fff;
     }
 
     .modal-url {
       font-size: 0.95rem;
-      color: #555;
+      color: var(--text-muted);
       text-align: center;
       word-break: break-all;
     }
